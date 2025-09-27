@@ -96,7 +96,7 @@ internal static class DuplicateFileHandler
                         var filedate = new FileInfo(file).LastWriteTime;
                         return filedate;
                     }
-                    catch (Exception e)
+                    catch
                     {
                         return DateTime.Now;
                     }

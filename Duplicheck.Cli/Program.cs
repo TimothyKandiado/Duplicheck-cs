@@ -3,11 +3,19 @@
 using Duplicheck.Core;
 using Duplicheck.Cli;
 
-var path = "/mnt/Arizona/.Trash/Test";
+var path = Directory.GetCurrentDirectory(); // present working directory by default
+var paths = new [] { path };
+if (args.Length >= 1)
+{
+    paths = args;
+}
 
 var progressReporter = new Progress<string>(message => Console.WriteLine(message));
 
-var duplicateFiles = await DuplicateChecker.FindDuplicateFiles([path], progressReporter);
+Console.WriteLine("=== Duplicheck CLI ===");
+Console.WriteLine($"Running in directories [{string.Join(',', paths)}]");
+
+var duplicateFiles = await DuplicateChecker.FindDuplicateFiles(paths.ToList(), progressReporter);
 
 if (duplicateFiles.Count == 0)
 {
