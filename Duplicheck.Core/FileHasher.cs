@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace Duplicheck;
+namespace Duplicheck.Core;
 
 internal static class FileHasher
 {

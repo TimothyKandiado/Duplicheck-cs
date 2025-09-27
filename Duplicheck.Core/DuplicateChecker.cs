@@ -1,4 +1,4 @@
-﻿namespace Duplicheck;
+﻿namespace Duplicheck.Core;
 
 public class DuplicateChecker
 {
@@ -26,12 +26,18 @@ public class DuplicateChecker
         var filesGroupedBySize = GroupFilesBySize(fileSet, progressMessage);
 
         var duplicateFilesBySize = filesGroupedBySize.Values.Where(f => f.Count > 1).ToList();
+        
+        progressMessage.Report($"Found {duplicateFilesBySize.Count} groups of files with same size.");
 
         var flattenedDuplicateFiles = duplicateFilesBySize.SelectMany(inner => inner);
         
         var filesGroupedByHash = await GroupFilesByHash(flattenedDuplicateFiles, progressMessage);
         
-        return filesGroupedByHash.Values.ToList();
+        var duplicatesByHash = filesGroupedByHash.Values.Where(f => f.Count > 1).ToList();
+        
+        progressMessage.Report($"Found {duplicatesByHash.Count} groups of files with same hash.");
+        
+        return duplicatesByHash;
     }
 
 

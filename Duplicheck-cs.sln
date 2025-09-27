@@ -1,8 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Duplicheck", "Duplicheck\Duplicheck.csproj", "{CF97CD37-91B8-4B8D-888F-F886904C04CF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Duplicheck.Core", "Duplicheck.Core\Duplicheck.Core.csproj", "{CF97CD37-91B8-4B8D-888F-F886904C04CF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Duplicheck-console", "Duplicheck-console\Duplicheck-console.csproj", "{6AEDDF27-0460-4D9F-9AEE-B25C6CC1D151}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Duplicheck.Cli", "Duplicheck.Cli\Duplicheck.Cli.csproj", "{6AEDDF27-0460-4D9F-9AEE-B25C6CC1D151}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
