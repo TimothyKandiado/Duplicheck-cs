@@ -131,7 +131,54 @@ internal static class DuplicateFileHandler
     private static long ManualHandleDuplicateFiles(List<List<string>> duplicateFiles)
     {
         long freedSpace = 0;
-        Console.WriteLine("Not implemented yet");
+        for (var groupIndex = 0; groupIndex < duplicateFiles.Count; groupIndex++)
+        {
+            var duplicateFileGroup = duplicateFiles[groupIndex];
+            
+            Console.WriteLine($"{groupIndex + 1}. Choose which files to keep: \nEnter Q to Cancel\nEnter any key to skip");
+            for (var fileIndex = 0; fileIndex < duplicateFileGroup.Count; fileIndex++)
+            {
+                var filePath = duplicateFileGroup[fileIndex];
+                Console.WriteLine($"[{fileIndex}] - {filePath}");
+            }
+            var input = Console.ReadLine();
+
+            if (String.Equals(input, "Q", StringComparison.OrdinalIgnoreCase)) return freedSpace;
+
+            if (!int.TryParse(input, out var selectedFileIndex))
+            {
+                Console.WriteLine($"Invalid file index: {input}, skipping....");
+                continue;
+            };
+            
+            if (selectedFileIndex < 0 || selectedFileIndex >= duplicateFileGroup.Count)
+            {
+                Console.WriteLine("Invalid Selection, skipping...");
+                continue;
+            }
+                
+            var fileToKeep = duplicateFileGroup[selectedFileIndex];
+            foreach (var file in duplicateFileGroup)
+            {
+                if (fileToKeep == file)
+                {
+                    Console.WriteLine($"Keeping '{file}'");
+                    continue;
+                }
+                    
+                var filesize = new FileInfo(file).Length;
+                Console.WriteLine($"Deleting '{file}'");
+                freedSpace += filesize;
+                try
+                {
+                    File.Delete(file);
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine($"Failed to delete '{file}': {e.Message}");
+                }
+            }
+        }
         
         return freedSpace;
     }
